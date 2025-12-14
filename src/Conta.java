@@ -44,22 +44,22 @@ public class Conta {
     }
     public void depositar(double valorsaldo) {
         if(valorsaldo <= 0){
-            System.out.println("Saldo insuficiente");
+            IO.println("Valor inválido");
             return;
         }
        saldo = saldo + valorsaldo;
-        System.out.println("Deposito  realizado com sucesso");
+        IO.println("\nDeposito  realizado com sucesso\n");
     }
     public void sacar(double valorsaldo) {
         if(valorsaldo <= 0){
-            System.out.println("O seu saldo é insuficiente para saque!");
+            IO.println("O seu saldo é insuficiente para saque!");
             return;
         }
         if (valorsaldo > saldo){
-            System.out.println("Saldo insuficiente");
+            IO.println("Saldo insuficiente");
             return;
         }
         saldo = saldo - valorsaldo;
-        System.out.println("Saque  realizado com sucesso");
+        IO.println("Saque  realizado com sucesso");
     }
 }

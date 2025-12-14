@@ -27,9 +27,8 @@ public class Banco {
     }
 
     public Cliente buscarCliente(String cpf) {
-        for (int i = 0; i < Clientes.size(); i++) {
-            Cliente c = Clientes.get(i);
-            if (c.getCpf() == cpf) {
+        for (Cliente c : Clientes) {
+            if(c.getCpf() == cpf) {
                 return c;
             }
         }
@@ -37,39 +36,43 @@ public class Banco {
     }
 
     public Conta buscarConta(int numero, int agencia) {
-        for (int i = 0; i < contas.size(); i++) {
-            Conta c = contas.get(i);
-            if (c.getNumero() == numero && c.getAgencia() == agencia) {
+        for(Conta c : contas) {
+            if(c.getNumero() == numero && c.getAgencia() == agencia) {
                 return c;
             }
         }
         return null;
     }
-
     public void transferir(int numeroOrigem, int numeroDestino, double valor) {
-        Conta origem = buscarConta(numeroOrigem , numeroDestino);
-        Conta destino = buscarConta(numeroDestino , numeroOrigem);
-
+        Conta origem = null;
+        Conta destino = null;
+        for(Conta c : contas) {
+            if(c.getNumero() ==numeroOrigem){
+                origem = c;
+            }
+            if(c.getNumero() == numeroDestino){
+                destino = c;
+            }
+        }
         if(origem == null){
-            System.out.println("Conta não encontrada");
+            IO.println("Conta não encontrada");
             return;
         }
         if(destino == null){
-            System.out.println("Conta inexistente");
+            IO.println("Conta não encontrada");
             return;
         }
-        if(valor <= 0){
-            System.out.println("Valor inválido!");
+        if(valor <=0){
+            IO.println("Valor invalido");
             return;
         }
         if(origem.getSaldo() < valor){
-            System.out.println("Saldo insuficiente");
+            IO.println("Saldo insuficiente");
             return;
         }
-        origem.setSaldo(origem.getSaldo() - valor);
-        destino.setSaldo(destino.getSaldo() + valor);
+        origem.setSaldo(origem.getSaldo()-valor);
+        destino.setSaldo(destino.getSaldo()+valor);
 
-        System.out.println("Transferencia realizada com sucesso!");
+        IO.println("Transferencia realizada com sucesso");
     }
-
 }
